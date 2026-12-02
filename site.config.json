@@ -21,6 +21,10 @@
     "living": "/assets/img/living.jpg",
     "carpet": "/assets/img/carpet.jpg",
     "underbed": "/assets/img/underbed.jpg",
-    "clutter": "/assets/img/clutter.jpg"
+    "clutter": "/assets/img/clutter.jpg",
+    "office": "/assets/img/office.jpg",
+    "boardroom": "/assets/img/boardroom.jpg",
+    "corridor": "/assets/img/corridor.jpg",
+    "workstation": "/assets/img/workstation.jpg"
   }
 }

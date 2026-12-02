@@ -208,6 +208,7 @@ function heroMedia(svc, imgs) {
   }
   return `<div class="facts">
   <h3>What you get either way</h3>
+  <!-- facts panel: shown when a service has no photograph of its own -->
   <dl>
     <div class="row"><dt>Insurance</dt><dd>&pound;5m public liability</dd></div>
     <div class="row"><dt>Staff</dt><dd>DBS-checked, COSHH-trained</dd></div>
@@ -216,6 +217,32 @@ function heroMedia(svc, imgs) {
   </dl>
   <a class="btn btn--gold btn--block" href="/quote">Request a quote</a>
 </div>`;
+}
+
+function galleryBlock(svc, imgs) {
+  if (!Array.isArray(svc.gallery) || !svc.gallery.length) return '';
+  const shots = svc.gallery
+    .filter((g) => imgs[g.key])
+    .map(
+      (g) => `<figure>
+        <img src="${versioned(imgs[g.key])}" alt="${esc(g.caption)}" width="800" height="600" loading="lazy">
+        <figcaption>${esc(g.caption)}</figcaption>
+      </figure>`
+    )
+    .join('\n      ');
+  if (!shots) return '';
+  return `<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">On the job</span>
+      <h2>The kind of premises we cover</h2>
+      <p>Offices, meeting rooms, washrooms and shared areas &mdash; the parts of a building visitors notice and staff use every day.</p>
+    </div>
+    <div class="grid gallery">
+      ${shots}
+    </div>
+  </div>
+</section>`;
 }
 
 /* ---------- schema ---------- */
@@ -421,6 +448,7 @@ for (const svc of services) {
       svcLabel: esc(svc.label),
       svcIntro: esc(svc.intro),
       svcHeroMedia: heroMedia(svc, cfg.images),
+      svcGallery: galleryBlock(svc, cfg.images),
       svcChecklist: checklistCols(svc),
       svcProcess: processList(svc),
       svcFaq: faqList(svc.faq),
